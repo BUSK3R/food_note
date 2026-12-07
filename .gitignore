@@ -4,3 +4,4 @@ app/data/*.db
 app/data/*.db-*
 .claude/
 conversation_logs/
+doc/인공지능활용실습_개인_텀프로젝트_공고.pdf
