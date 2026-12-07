@@ -1,0 +1,77 @@
+/* 밝은 웜 베이지 톤. 색은 변수로만 쓴다. */
+:root {
+  --bg:#faf6ef; --fg:#3b3228; --card:#fffdf9; --line:#ebe2d3; --soft:#f3ebdd; --muted:#76695a;
+  --accent:#a5612c; --accent-soft:#f1e2d2;
+  --expired:#b3392f; --today:#bf5410; --soon:#8a6508; --ok:#3d7843; --unknown:#76695a;
+  --radius:14px;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.6 system-ui, "Malgun Gothic", sans-serif; }
+
+/* 상단 */
+header { position:relative; display:flex; align-items:center; gap:12px; max-width:860px; margin:0 auto; padding:16px 20px 8px; }
+h1 { font-size:20px; font-weight:700; margin:0; letter-spacing:-.01em; }
+h2 { font-size:17px; margin:0 0 12px; }
+.tab-name { margin-left:auto; font-size:13px; color:var(--muted); background:var(--soft); padding:3px 12px; border-radius:999px; }
+.menu-btn { display:flex; flex-direction:column; justify-content:center; gap:4px; width:38px; height:38px; padding:0 10px; border-radius:12px; background:var(--card); }
+.menu-btn span { display:block; height:2px; border-radius:2px; background:var(--fg); }
+nav { position:absolute; top:58px; left:20px; z-index:10; min-width:150px; display:flex; flex-direction:column; padding:6px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 24px rgba(80,60,30,.18); }
+nav[hidden] { display:none; }
+nav button { border:0; background:transparent; color:var(--fg); border-radius:10px; padding:9px 14px; text-align:left; }
+nav button:hover { background:var(--soft); }
+nav button.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+main { max-width:860px; margin:0 auto; padding:12px 20px 24px; }
+footer { max-width:860px; margin:0 auto; text-align:center; color:var(--muted); font-size:12px; line-height:1.6; padding:8px 20px 32px; }
+
+/* 버튼·입력 */
+button { background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; transition:background .15s, border-color .15s; }
+button:hover { background:var(--soft); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+button[type=submit], #recipe-go, #ask-go { background:var(--accent); color:#fff; border-color:var(--accent); }
+button[type=submit]:hover, #recipe-go:hover, #ask-go:hover { background:#8f5224; border-color:#8f5224; }
+input, select { background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; }
+input:hover, select:hover { border-color:#d9ccb6; }
+label { display:block; margin:12px 0; font-size:14px; color:var(--muted); }
+label input:not([type=radio]):not([type=checkbox]), label select { display:block; width:100%; margin-top:4px; color:var(--fg); font-size:15px; }
+fieldset { border:1px solid var(--line); border-radius:var(--radius); margin:14px 0; padding:8px 14px 12px; background:var(--card); }
+legend { padding:0 6px; color:var(--muted); font-size:13px; }
+fieldset label { display:inline-block; margin:6px 12px 6px 0; color:var(--fg); }
+.row { display:flex; gap:8px; align-items:center; } .row input { flex:1; }
+.hint { color:var(--muted); font-size:13px; margin:4px 0; } .error { color:var(--expired); font-size:14px; }
+
+/* 식재료 카드 */
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:10px 0; box-shadow:0 1px 2px rgba(80,60,30,.05); }
+.card h3 { margin:0 0 4px; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+/* 상태별 색: 카드 클래스(level)가 --tone을 정하고, 기한 줄과 알약이 같은 색을 쓴다 */
+.card { --tone:var(--muted); --tone-bg:var(--soft); }
+.card.ok { --tone:#3d7843; --tone-bg:#e4efdf; }
+.card.caution { --tone:#b85a0c; --tone-bg:#f9e5d0; }
+.card.soon, .card.today, .card.expired { --tone:#b3392f; --tone-bg:#f7e0dc; }
+.badge { font-size:12px; font-weight:600; padding:2px 10px; border-radius:999px; white-space:nowrap; color:var(--tone); background:var(--tone-bg); }
+.meta { color:var(--muted); font-size:13px; }
+.warn { color:var(--soon); font-size:13px; margin-top:4px; }
+.due { font-size:15px; font-weight:600; color:var(--tone); }
+.more { margin-top:8px; }
+.more summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; color:var(--muted); font-size:13px; padding:2px 0; user-select:none; }
+.more summary::-webkit-details-marker { display:none; }
+.more summary::after { content:""; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .15s; }
+.more[open] summary::after { transform:rotate(-135deg) translateY(-1px); }
+.more summary:hover { color:var(--fg); }
+.more-body { margin-top:6px; padding-top:8px; border-top:1px solid var(--soft); }
+.actions { margin-top:12px; padding-top:10px; border-top:1px solid var(--soft); display:flex; gap:4px; flex-wrap:wrap; }
+.actions button { border-color:transparent; background:transparent; color:var(--muted); padding:4px 10px; font-size:13px; }
+.actions button:hover { background:var(--soft); color:var(--fg); }
+.actions button:first-child { color:var(--accent); font-weight:600; }
+
+/* 알림·후보·AI 출력 */
+.alert { background:#f8efd9; border:0; border-radius:var(--radius); padding:10px 16px; margin-bottom:12px; font-size:14px; }
+.ref { border:1px solid var(--line); border-radius:12px; padding:8px 12px; margin:6px 0; font-size:13px; cursor:pointer; background:var(--card); }
+.ref:hover { border-color:#d9ccb6; } .ref.sel { border-color:var(--accent); background:var(--accent-soft); }
+.ai-out { margin-top:14px; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); white-space:pre-wrap; min-height:20px; }
+
+/* 상세 창 */
+dialog { background:var(--card); color:var(--fg); border:0; border-radius:18px; max-width:640px; width:92%; padding:20px 24px; box-shadow:0 12px 40px rgba(60,40,10,.25); }
+dialog::backdrop { background:rgba(59,50,40,.35); }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+td, th { border-bottom:1px solid var(--soft); padding:6px 8px; text-align:left; vertical-align:top; }
+th { color:var(--muted); font-weight:600; }

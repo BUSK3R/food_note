@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>식재료 수첩</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="menu-btn" class="menu-btn" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <h1>식재료 수첩</h1>
+  <span id="tab-name" class="tab-name">찾아보기</span>
+  <nav id="menu" hidden>
+    <button data-tab="list" class="active">찾아보기</button>
+    <button data-tab="add">기록하기</button>
+    <button data-tab="recipe">뭐해 먹지?</button>
+    <button data-tab="ask">물어보기</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-list">
+    <div id="alerts"></div>
+    <div id="food-list"></div>
+  </section>
+
+  <section id="tab-add" hidden>
+    <h2 id="form-title">식재료 기록</h2>
+    <form id="food-form">
+      <input type="hidden" name="id">
+      <label>이름 <input name="name" required placeholder="예: 돼지고기, 두부, 우유"></label>
+      <label>수량 <input name="quantity" placeholder="예: 2팩"></label>
+      <label>보관 상태
+        <select name="storage"><option>냉장</option><option>냉동</option></select>
+      </label>
+      <fieldset>
+        <legend>기산일</legend>
+        <label><input type="radio" name="basisKind" value="제조일" checked> 제조일</label>
+        <label><input type="radio" name="basisKind" value="구입일"> 구입일</label>
+        <input type="date" name="basisDate" required>
+        <p class="hint">제조일을 알면 제조일을, 모르면 구입일을 선택하세요. 구입일 기준은 실제보다 길게 계산될 수 있습니다.</p>
+      </fieldset>
+      <label>포장지 소비기한 (선택, 개봉 전 기준) <input type="date" name="packageExpiry"></label>
+
+      <fieldset>
+        <legend>자료 품목 선택</legend>
+        <div class="row">
+          <p class="hint" style="flex:1;margin:0">이름을 입력하면 AI가 자료에서 가까운 품목을 최대 2개 추천합니다. 직접 확인하고 선택하세요.</p>
+          <button type="button" id="ref-suggest">품목 추천 받기</button>
+        </div>
+        <p id="ref-selected" class="hint">선택된 품목 없음 → 포장지 기한이 없으면 "확인 필요"</p>
+        <div id="ref-results"></div>
+      </fieldset>
+      <input type="hidden" name="referenceId">
+      <div class="row">
+        <button type="submit">저장</button>
+        <button type="button" id="form-cancel">취소</button>
+      </div>
+      <p id="form-error" class="error"></p>
+    </form>
+  </section>
+
+  <section id="tab-recipe" hidden>
+    <h2>뭐해 먹지?</h2>
+    <p class="hint">사용할 식재료를 선택하세요. (임박한 것이 위에 표시됩니다)</p>
+    <div id="recipe-picks"></div>
+    <button id="recipe-go">레시피 받기</button>
+    <div id="recipe-out" class="ai-out"></div>
+  </section>
+
+  <section id="tab-ask" hidden>
+    <h2>물어보기</h2>
+    <label>대상 식재료 (선택) <select id="ask-food"></select></label>
+    <div class="row">
+      <input id="ask-q" placeholder="예: 이거 아직 먹어도 돼?">
+      <button id="ask-go">물어보기</button>
+    </div>
+    <div id="ask-out" class="ai-out"></div>
+  </section>
+
+  <dialog id="detail"></dialog>
+</main>
+
+<footer>값은 참고용이며 섭취 여부의 판단을 대신하지 않습니다. 냉장·냉동 식품의 기한은 개봉 전 기준이고, 해동한 식품은 해동일부터 따로 계산하며 다시 얼리지 않는 것을 전제로 합니다.</footer>
+<script src="app.js"></script>
+</body>
+</html>

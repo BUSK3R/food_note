@@ -1,0 +1,16 @@
+{
+  "name": "expiry-coach",
+  "version": "1.0.0",
+  "description": "식재료 수첩 — 근거 있는 소비기한 관리",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/engine.test.js test/guard.test.js test/api.test.js test/suggest.test.js test/weblookup.test.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
