@@ -154,3 +154,12 @@ test('보관 상태 전환 규칙: 해동은 냉동에서만, 해동→냉장 �
   assert.equal(ok.data.storage, '냉동');
   assert.equal(ok.data.expiry.status, 'unknown');
 });
+
+test('다른 사이트에서 온 요청은 403, 같은 출처는 통과', async () => {
+  const cross = await fetch(base + '/api/foods', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' }, body: '{}' });
+  assert.equal(cross.status, 403);
+  const site = await fetch(base + '/api/foods', { headers: { 'Sec-Fetch-Site': 'cross-site' } });
+  assert.equal(site.status, 403);
+  const same = await fetch(base + '/api/foods', { headers: { Origin: base, 'Sec-Fetch-Site': 'same-origin' } });
+  assert.equal(same.status, 200);
+});

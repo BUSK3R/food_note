@@ -23,6 +23,18 @@ function loadThawRules() {
 
 function createApp(db, { ai } = {}) {
   const app = express();
+  // 다른 사이트에서 오는 요청 차단(CSRF, 유료 AI 호출 악용 방지). 헤더가 없는 요청(curl, 테스트)은 통과한다.
+  app.use('/api', (req, res, next) => {
+    const site = req.get('sec-fetch-site');
+    if (site && site !== 'same-origin' && site !== 'none') return res.status(403).json({ error: '허용되지 않은 요청입니다.' });
+    const origin = req.get('origin');
+    if (origin) {
+      let host = null;
+      try { host = new URL(origin).host; } catch { /* 잘못된 Origin */ }
+      if (host !== req.get('host')) return res.status(403).json({ error: '허용되지 않은 요청입니다.' });
+    }
+    next();
+  });
   app.use(express.json());
   app.use(express.static(path.join(__dirname, '../public')));
 
@@ -312,7 +324,9 @@ if (require.main === module) {
   let ai = null;
   try { ai = require('./ai').createAi(); } catch { ai = null; }
   const port = Number(process.env.PORT || 3000);
-  createApp(db, { ai }).listen(port, () => {
+  // 기본은 내 컴퓨터에서만 접속(인증이 없는 앱). 다른 기기에서 쓰려면 HOST=0.0.0.0 으로 열되, 네트워크를 믿을 수 있을 때만.
+  const host = process.env.HOST || '127.0.0.1';
+  createApp(db, { ai }).listen(port, host, () => {
     console.log(`참고값 ${n}행 적재됨. http://localhost:${port}  (AI: ${ai ? '켜짐' : '꺼짐'})`);
   });
 }
