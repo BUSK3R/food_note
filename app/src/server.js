@@ -24,6 +24,13 @@ function loadThawRules() {
 function createApp(db, { ai } = {}) {
   const app = express();
   // 다른 사이트에서 오는 요청 차단(CSRF, 유료 AI 호출 악용 방지). 헤더가 없는 요청(curl, 테스트)은 통과한다.
+  // DNS 리바인딩 방지: Host가 허용 목록(localhost, 127.0.0.1, ::1, 환경변수 ALLOWED_HOSTS)에 있어야 한다.
+  const allowedHosts = new Set(['localhost', '127.0.0.1', '[::1]', ...String(process.env.ALLOWED_HOSTS || '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean)]);
+  app.use((req, res, next) => {
+    const hostname = String(req.get('host') || '').toLowerCase().replace(/:\d+$/, '');
+    if (!allowedHosts.has(hostname)) return res.status(403).json({ error: '허용되지 않은 호스트입니다.' });
+    next();
+  });
   app.use('/api', (req, res, next) => {
     const site = req.get('sec-fetch-site');
     if (site && site !== 'same-origin' && site !== 'none') return res.status(403).json({ error: '허용되지 않은 요청입니다.' });
@@ -324,7 +331,7 @@ if (require.main === module) {
   let ai = null;
   try { ai = require('./ai').createAi(); } catch { ai = null; }
   const port = Number(process.env.PORT || 3000);
-  // 기본은 내 컴퓨터에서만 접속(인증이 없는 앱). 다른 기기에서 쓰려면 HOST=0.0.0.0 으로 열되, 네트워크를 믿을 수 있을 때만.
+  // 기본은 내 컴퓨터에서만 접속(인증이 없는 앱). 다른 기기에서 쓰려면 HOST=0.0.0.0 과 ALLOWED_HOSTS=접속주소 로 열되, 네트워크를 믿을 수 있을 때만.
   const host = process.env.HOST || '127.0.0.1';
   createApp(db, { ai }).listen(port, host, () => {
     console.log(`참고값 ${n}행 적재됨. http://localhost:${port}  (AI: ${ai ? '켜짐' : '꺼짐'})`);

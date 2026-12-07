@@ -163,3 +163,12 @@ test('다른 사이트에서 온 요청은 403, 같은 출처는 통과', async 
   const same = await fetch(base + '/api/foods', { headers: { Origin: base, 'Sec-Fetch-Site': 'same-origin' } });
   assert.equal(same.status, 200);
 });
+
+test('허용되지 않은 Host(DNS 리바인딩)는 403', async () => {
+  const { request } = require('node:http');
+  const status = await new Promise((resolve, reject) => {
+    const req = request({ host: '127.0.0.1', port: server.address().port, path: '/api/foods', headers: { Host: 'evil.example:3000' } }, (res) => { res.resume(); resolve(res.statusCode); });
+    req.on('error', reject); req.end();
+  });
+  assert.equal(status, 403);
+});

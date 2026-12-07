@@ -4,7 +4,7 @@ Node 24 + Express + SQLite(`node:sqlite`) + 바닐라 JS. PRD는 `../PRD.md`.
 
 ```
 npm install
-npm test            # 단위/통합 테스트 48개
+npm test            # 단위/통합 테스트 49개
 npm start           # http://localhost:3000  (처음 실행 시 CSV 2037행 자동 적재)
 ```
 
